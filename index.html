@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Storyverse - Immersive Interactive Adventure Game with cinematic storytelling" />
+    <meta name="keywords" content="interactive story, adventure game, choices, narrative, dramatic, cinematic" />
+    <meta name="author" content="Storyverse Team" />
+    <title>Storyverse - Epic Interactive Adventures</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAANbSURBVHja7JdNaBNBFMd/k6RJ2qQfaWq12lZaFbQeRPDgQQQPevCgBy96EPHgQQ8ePHjxIHjw4MGDB0/eRPEgeBA8ePDgQQ9e9OLBgwcPHrwIn5+JfxUYAAAA" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:wght@400;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Cinematic Loading Screen -->
+    <div id="loading-screen" class="loading-screen" role="dialog" aria-label="Loading Storyverse">
+        <div class="cinematic-bg">
+            <div class="bg-layer layer-1"></div>
+            <div class="bg-layer layer-2"></div>
+            <div class="bg-layer layer-3"></div>
+        </div>
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-ring"></div>
+                <div class="logo-center">📚</div>
+                <div class="logo-glow"></div>
+            </div>
+            <div class="loading-text">
+                <span class="loading-word epic-text">Epic</span> 
+                <span class="loading-word mystical-text">Adventures</span>
+                <span class="loading-word">Await</span>
+                <span class="loading-dots">...</span>
+            </div>
+            <div class="loading-progress">
+                <div class="loading-bar">
+                    <div class="loading-segments">
+                        <span class="segment"></span>
+                        <span class="segment"></span>
+                        <span class="segment"></span>
+                        <span class="segment"></span>
+                        <span class="segment"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="loading-subtitle">Preparing your legendary journey...</div>
+        </div>
+        <div class="loading-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container" style="opacity: 0;">
+        <!-- Enhanced Cinematic Header -->
+        <header class="site-header" role="banner">
+            <div class="header-bg"></div>
+            <div class="header-content">
+                <div class="brand" id="homeBtn" role="button" tabindex="0" 
+                     aria-label="Return to home" title="Return to Storyverse home">
+                    <div class="brand-logo">
+                        <div class="logo-rings">
+                            <div class="ring ring-1"></div>
+                            <div class="ring ring-2"></div>
+                            <div class="ring ring-3"></div>
+                        </div>
+                        <span class="logo-icon" aria-label="Books icon representing Storyverse">📚</span>
+                        <div class="logo-aura"></div>
+                    </div>
+                    <div class="brand-info">
+                        <div class="brand-title">Storyverse</div>
+                        <div class="brand-subtitle">Epic Adventures</div>
+                    </div>
+                </div>
+                
+                <nav class="top-actions" role="navigation" aria-label="Main navigation">
+                    <div class="player-info" id="playerInfo" style="display: none;" 
+                         aria-label="Current player information">
+                        <div class="player-avatar-container">
+                            <span class="player-avatar" aria-hidden="true">👤</span>
+                            <div class="avatar-glow"></div>
+                        </div>
+                        <div class="player-details">
+                            <span class="player-name">Guest</span>
+                            <span class="player-status">Adventurer</span>
+                        </div>
+                    </div>
+                    
+                    <button id="playerLogin" class="action-btn hero-btn" 
+                            aria-label="Player login" 
+                            title="Login or create player account">
+                        <span class="btn-text">Begin Adventure</span>
+                        <span class="btn-icon" aria-hidden="true">⚔️</span>
+                        <div class="btn-ripple"></div>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <button id="themeToggle" class="action-btn theme-toggle" 
+                            aria-label="Toggle light/dark theme" 
+                            title="Switch between light and dark realms">
+                        <div class="theme-icon-container">
+                            <div class="theme-icon light" aria-hidden="true">🌞</div>
+                            <div class="theme-icon dark" aria-hidden="true">🌙</div>
+                        </div>
+                        <div class="btn-ripple"></div>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Dramatic Progress Bar -->
+        <div class="progress-container" id="progressContainer" style="display: none;" 
+             role="progressbar" aria-label="Epic journey progress">
+            <div class="progress-wrapper">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">
+                        <div class="progress-sparkles" aria-hidden="true">
+                            <span class="sparkle"></span>
+                            <span class="sparkle"></span>
+                            <span class="sparkle"></span>
+                        </div>
+                        <div class="progress-wave"></div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <span class="progress-label">Chapter <span id="currentChapter">1</span> of 10</span>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                <div class="progress-description">
+                    <span id="progressDescription">Your legend begins...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent" role="main" 
+              aria-label="Storyverse main content">
+            <!-- Dynamic content will be loaded here -->
+        </main>
+
+        <!-- Enhanced Back to Top Button -->
+        <button class="back-to-top epic-btn" id="backToTop" 
+                aria-label="Return to the summit" 
+                title="Ascend to the top"
+                style="display: none;">
+            <div class="btn-inner">
+                <span class="btn-icon" aria-hidden="true">⬆️</span>
+                <div class="btn-trail"></div>
+            </div>
+        </button>
+
+        <!-- Cinematic Footer -->
+        <footer class="site-footer" role="contentinfo">
+            <div class="footer-bg"></div>
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-tagline">Where legends are born and destinies unfold</div>
+                    <div class="footer-meta">
+                        <span>&copy; 2025 Storyverse</span>
+                        <span class="footer-divider" aria-hidden="true">•</span>
+                        <span>Epic Interactive Storytelling Platform</span>
+                    </div>
+                </div>
+                <div class="footer-social" role="navigation" aria-label="Social media links">
+                    <a href="#" class="social-icon twitter" aria-label="Follow on Twitter" title="Join our Twitter realm">
+                        <span aria-hidden="true">🐦</span>
+                        <div class="social-glow"></div>
+                    </a>
+                    <a href="#" class="social-icon instagram" aria-label="Follow on Instagram" title="Discover our Instagram tales">
+                        <span aria-hidden="true">📷</span>
+                        <div class="social-glow"></div>
+                    </a>
+                    <a href="#" class="social-icon discord" aria-label="Join Discord" title="Unite in our Discord guild">
+                        <span aria-hidden="true">💬</span>
+                        <div class="social-glow"></div>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Enhanced Floating Particles -->
+    <div id="particles" class="particles-container" aria-hidden="true">
+        <div class="particle-layer layer-1"></div>
+        <div class="particle-layer layer-2"></div>
+        <div class="particle-layer layer-3"></div>
+    </div>
+    
+    <!-- Enhanced Player Login Modal -->
+    <div class="modal-overlay" id="playerModal" role="dialog" aria-labelledby="playerModalTitle" aria-modal="true">
+        <div class="modal-container epic-modal">
+            <div class="modal-bg"></div>
+            <div class="modal-header">
+                <h2 id="playerModalTitle">Create Your Legend</h2>
+                <button class="close-btn" aria-label="Close modal" title="Close character creation">&times;</button>
+            </div>
+            <form class="modal-body" id="playerForm">
+                <div class="form-group">
+                    <label for="playerName">Hero Name</label>
+                    <input type="text" id="playerName" name="playerName" 
+                           placeholder="Enter your legendary name" maxlength="20" 
+                           aria-describedby="nameHelp" required />
+                    <small id="nameHelp" class="form-help">Choose a name worthy of legend (max 20 characters)</small>
+                </div>
+                
+                <fieldset class="form-group">
+                    <legend>Choose Your Avatar</legend>
+                    <div class="avatar-selection" role="radiogroup" aria-labelledby="avatarLegend">
+                        <input type="radio" name="avatar" value="👤" id="avatar1" checked />
+                        <label for="avatar1" class="avatar-option" title="The Wanderer">👤</label>
+                        
+                        <input type="radio" name="avatar" value="🧙‍♂️" id="avatar2" />
+                        <label for="avatar2" class="avatar-option" title="The Arcane Sage">🧙‍♂️</label>
+                        
+                        <input type="radio" name="avatar" value="🚀" id="avatar3" />
+                        <label for="avatar3" class="avatar-option" title="The Cosmic Explorer">🚀</label>
+                        
+                        <input type="radio" name="avatar" value="👩‍🚀" id="avatar4" />
+                        <label for="avatar4" class="avatar-option" title="The Star Navigator">👩‍🚀</label>
+                        
+                        <input type="radio" name="avatar" value="🧚‍♀️" id="avatar5" />
+                        <label for="avatar5" class="avatar-option" title="The Mystic Fae">🧚‍♀️</label>
+                        
+                        <input type="radio" name="avatar" value="🦸‍♂️" id="avatar6" />
+                        <label for="avatar6" class="avatar-option" title="The Legendary Hero">🦸‍♂️</label>
+                        
+                        <input type="radio" name="avatar" value="⚔️" id="avatar7" />
+                        <label for="avatar7" class="avatar-option" title="The Blade Master">⚔️</label>
+                        
+                        <input type="radio" name="avatar" value="🏹" id="avatar8" />
+                        <label for="avatar8" class="avatar-option" title="The Shadow Archer">🏹</label>
+                    </div>
+                </fieldset>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary epic-primary" id="startAdventure">
+                        <span class="btn-text">Forge My Destiny</span>
+                        <span class="btn-icon">⚡</span>
+                        <div class="btn-ripple"></div>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button type="button" class="btn-secondary" id="continueAsGuest">
+                        <span class="btn-text">Enter as Guest</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enhanced Confirmation Modal -->
+    <div class="confirmation-overlay" id="confirmationModal" role="dialog" 
+         aria-labelledby="confirmTitle" aria-modal="true">
+        <div class="confirmation-modal epic-modal">
+            <div class="modal-bg"></div>
+            <div class="confirmation-header">
+                <h3 id="confirmTitle">Seal Your Fate</h3>
+            </div>
+            <div class="confirmation-body">
+                <p id="confirmMessage">Are you certain of this choice? Some paths cannot be undone...</p>
+            </div>
+            <div class="confirmation-actions">
+                <button class="btn-danger epic-danger" id="confirmAction">
+                    <span>I Accept</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <button class="btn-secondary" id="cancelAction">Reconsider</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Notification Container -->
+    <div id="notification-container" class="notification-container" 
+         aria-live="polite" aria-label="Notifications"></div>
+
+    <!-- Cinematic Save Indicator -->
+    <div class="save-indicator epic-save" id="saveIndicator" aria-live="polite">
+        <div class="save-icon">💾</div>
+        <div class="save-text">Legend Preserved!</div>
+        <div class="save-glow"></div>
+    </div>
+
+    <!-- Atmospheric Effects -->
+    <div class="atmospheric-effects">
+        <div class="mist-layer"></div>
+        <div class="light-rays"></div>
+        <div class="floating-embers"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(registrationError => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
